@@ -1,3 +1,4 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "adcypherticketing",
@@ -12,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "adcypherticketing-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "01ef9f3f-d509-4575-9d99-3343110178f8",
       "migrations_dir": "migrations"
     }
   ],
