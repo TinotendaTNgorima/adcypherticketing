@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="AdCypherTicketing — intelligent IT support and ticket management.">
+  <title>AdCypherTicketing | Intelligent IT Support</title>
+  <link rel="icon" href="/assets/jane.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AdCypherTicketing home"><span class="brand-mark">A</span><span>AdCypher<span class="brand-light">Ticketing</span></span></a>
+    <nav><a href="#how-it-works">How it works</a><a href="#submit-ticket">Submit a ticket</a><a href="#track">Track ticket</a></nav>
+    <a class="nav-button" href="#submit-ticket">Get support <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INTELLIGENT IT SUPPORT</div>
+        <h1>IT problems.<br><span>Clearer answers.</span></h1>
+        <p class="hero-text">Get help without the back-and-forth. Describe your issue, share an error screenshot, and let Jane help organize the next steps.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#submit-ticket">Create a support ticket <span>→</span></a><button class="button button-outline" id="openJane">Chat with Jane</button></div>
+        <div class="trust-line"><span>●</span> A smarter way to get IT support</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-glow"></div>
+        <img src="/assets/jane.png" alt="Jane, the AdCypherTicketing AI support assistant">
+        <div class="art-caption"><span class="online-dot"></span><span><strong>Jane</strong><small>AI support assistant</small></span><span class="caption-status">READY</span></div>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="how-it-works">
+      <div><span class="feature-icon">⌕</span><strong>Describe the issue</strong><small>Explain what happened in your own words.</small></div>
+      <div><span class="feature-icon">▧</span><strong>Share a screenshot</strong><small>Attach an image or error screenshot to your ticket.</small></div>
+      <div><span class="feature-icon">◎</span><strong>Get guided next steps</strong><small>Jane organizes details for the support team.</small></div>
+    </section>
+
+    <section class="section" id="submit-ticket">
+      <div class="section-heading"><div class="eyebrow">SUPPORT REQUEST</div><h2>What can we help you solve?</h2><p>Give us a few details. Jane will help categorize your request.</p></div>
+      <div class="ticket-layout">
+        <form class="ticket-form" id="ticketForm">
+          <div class="form-grid">
+            <label>Your name<input name="name" required maxlength="100" placeholder="Enter your name"></label>
+            <label>Email address<input name="email" type="email" required maxlength="160" placeholder="you@company.com"></label>
+          </div>
+          <label>What do you need help with?<input name="subject" required maxlength="160" placeholder="e.g. Unable to connect to office Wi-Fi"></label>
+          <label>Describe the problem<textarea name="description" id="description" required minlength="8" maxlength="6000" rows="5" placeholder="Tell us what happened, what you were trying to do, and any error message you saw..."></textarea></label>
+          <div class="form-grid">
+            <label>Priority<select name="priority"><option>Normal</option><option>Low</option><option>High</option><option>Urgent</option></select></label>
+            <label>Screenshot or image <input id="attachment" type="file" accept="image/*"></label>
+          </div>
+          <p class="file-note" id="fileNote">Image selection is recorded by filename in this starter release. Secure image storage and AI image analysis will be enabled in the next integration step.</p>
+          <div class="form-actions"><button class="button button-dark" type="button" id="diagnoseButton">Ask Jane to review <span>✦</span></button><button class="button button-outline" type="submit">Submit ticket →</button></div>
+          <div class="notice" id="formNotice" role="status"></div>
+        </form>
+        <aside class="jane-card">
+          <div class="jane-card-top"><img src="/assets/jane.png" alt=""><div><strong>Jane</strong><small><span class="online-dot"></span> Ready to assist</small></div></div>
+          <h3>Let's understand the issue.</h3>
+          <p>Write what you are experiencing. Jane can suggest a support category and useful first checks.</p>
+          <div class="diagnosis-box" id="diagnosisBox"><span class="sparkle">✦</span><span>Your initial guidance will appear here.</span></div>
+          <button class="text-button" id="chatFromCard">Have a conversation with Jane ↗</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="track-section" id="track">
+      <div><div class="eyebrow">TICKET STATUS</div><h2>Already contacted support?</h2><p>Keep your ticket reference somewhere safe. The customer-facing tracking lookup will be connected after account verification is added.</p></div>
+      <div class="track-placeholder"><span>ACY-2026-XXXXXX</span><small>Your ticket reference is provided after submission.</small></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AdCypher<span class="brand-light">Ticketing</span></span></a><span>Intelligent support, thoughtfully delivered.</span><span>© <span id="year"></span> AdCypherByte</span></footer>
+
+  <button class="jane-fab" id="janeFab" aria-label="Chat with Jane"><img src="/assets/jane.png" alt=""><span class="fab-dot"></span></button>
+  <section class="chat-panel" id="chatPanel" aria-label="Chat with Jane" hidden>
+    <div class="chat-header"><img src="/assets/jane.png" alt=""><div><strong>Jane</strong><small><span class="online-dot"></span> AI support assistant</small></div><button id="closeChat" aria-label="Close chat">×</button></div>
+    <div class="chat-messages" id="chatMessages"><div class="bubble jane-message">Hi, I'm Jane! How can I help you today?<div class="quick-actions"><button data-prompt="I need help with a technical issue.">Diagnose an issue</button><button data-prompt="I want to create a support ticket.">Create a ticket</button><button data-prompt="What information should I include in a ticket?">Ask a question</button></div></div></div>
+    <form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Describe your IT issue..." autocomplete="off" maxlength="1000"><button aria-label="Send message">↑</button></form>
+    <div class="chat-disclaimer">Jane's initial suggestions are not a confirmed technical diagnosis.</div>
+  </section>
+  <script src="/app.js"></script>
+</body>
+</html>
