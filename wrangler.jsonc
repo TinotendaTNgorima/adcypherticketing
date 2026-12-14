@@ -17,6 +17,12 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "adcypherticketing-uploads"
+    }
+  ],
   "observability": {
     "enabled": true
   }
